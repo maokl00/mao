@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國中八年級公民｜段考複習網站</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#243247;--muted:#66758a;--line:#dfe6ef;--blue:#244c68;--blue2:#e5f1fa;--green:#246342;--green2:#e6f3ec;--orange:#92521f;--orange2:#fcebd9;--purple:#60458a;--purple2:#eee7f8;--shadow:0 8px 28px rgba(28,48,74,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}
+header{background:linear-gradient(125deg,#1e405c,#347a69);color:#fff;padding:42px 20px 34px}
+.hero{max-width:1120px;margin:auto}.eyebrow{font-size:.85rem;letter-spacing:.12em;opacity:.85}.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.25;margin:8px 0}.hero p{margin:8px 0 0;color:#e5f1fa}
+.wrap{max-width:1120px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:22px}
+nav{position:sticky;top:16px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);max-height:calc(100vh - 32px);overflow:auto}
+nav strong{display:block;margin-bottom:10px}nav a{display:block;color:var(--muted);text-decoration:none;padding:7px 9px;border-radius:8px;font-size:.92rem}nav a:hover{background:var(--blue2);color:var(--blue)}
+main{min-width:0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input{flex:1;min-width:190px}.toolbar input,.toolbar button{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--panel);font:inherit;color:var(--ink)}button{cursor:pointer}.toolbar button:hover,.quiz button:hover{filter:brightness(.97)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:18px}
+h2{font-size:1.55rem;color:var(--blue);margin:0 0 14px;border-bottom:2px solid var(--blue2);padding-bottom:10px}h3{font-size:1.15rem;margin:22px 0 8px;color:#315b70}h4{margin:14px 0 6px}
+p{margin:8px 0}ul,ol{padding-left:1.35rem}li{margin:4px 0}
+.callout{background:#f1f6fa;border-left:4px solid var(--blue);padding:12px 15px;border-radius:8px;margin:12px 0}
+.note{font-size:.9rem;color:var(--muted)}.tag{display:inline-block;background:var(--blue2);color:var(--blue);padding:2px 9px;border-radius:99px;font-size:.78rem;margin:0 5px 5px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tile{padding:14px;border-radius:12px;background:#f6f8fb;border:1px solid var(--line)}.tile b{display:block;font-size:1.05rem}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:.94rem}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#edf3f8;color:#294d65}
+.ladder{display:grid;gap:8px;max-width:520px;margin:14px auto}.ladder div{padding:13px;text-align:center;border-radius:10px;color:white;font-weight:700}.ladder .c{background:#244c68}.ladder .l{background:#347a69}.ladder .m{background:#a66c37}
+.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}.flow span{background:#f0f4f8;padding:9px 13px;border:1px solid var(--line);border-radius:9px}.arrow{color:#7b899a;font-weight:bold}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:9px 0}summary{font-weight:700;cursor:pointer;color:#315b70}
+.quiz{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}.quiz label{display:block;padding:7px 9px;border-radius:7px;cursor:pointer}.quiz label:hover{background:#edf3f8}.quiz button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 15px;margin-top:10px}.result{font-weight:700;margin-top:10px}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:.85rem}
+mark{background:#fff0a8;padding:0 2px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none}nav .navlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}section{padding:18px}}
+@media print{header{padding:20px}nav,.toolbar,.quiz button{display:none!important}.wrap{display:block;max-width:none;margin:0}section{box-shadow:none;break-inside:avoid}body{background:#fff}}
+
+.vote-section h3{margin-top:26px}
+.vote-intro{background:linear-gradient(120deg,#e8f2fa,#eaf5ef);border-radius:14px;padding:18px 20px;margin:12px 0 22px}
+.vote-big{font-size:1.25rem;font-weight:800;color:#244c68}.vote-intro p{margin:5px 0 10px}
+.vote-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:12px 0}
+.vote-card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fbfcfe}
+.vote-card>b{display:block;margin:5px 0;color:#244c68}.vote-card p{margin:3px 0 12px}.vote-card small{color:var(--muted)}
+.vote-icon{font-size:1.6rem;display:block}.vote-label{display:inline-block;background:#e5f1fa;color:#244c68;border-radius:7px;padding:4px 9px;font-size:.82rem;font-weight:800;margin-bottom:9px}
+.vote-label-orange{background:#fcebd9;color:#92521f}
+.vote-memory{padding:12px 15px;background:#eaf5ef;border-radius:10px;color:#246342;margin:12px 0;font-weight:600}
+.vote-note{font-size:.9rem;color:#596b7b;background:#f3f6f8;border-radius:9px;padding:10px 13px;margin:12px 0}
+.vote-qual{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.vote-qual div{background:#f4f7fb;border:1px solid var(--line);border-radius:12px;text-align:center;padding:13px 8px}
+.vote-qual strong{display:block;font-size:1.35rem;color:#244c68}.vote-qual span{font-size:.88rem;color:var(--muted)}
+.vote-flow{display:flex;align-items:stretch;gap:8px;margin:14px 0}
+.vote-step{flex:1;min-width:0;background:#f4f7fb;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}
+.vote-step>span{font-size:.72rem;letter-spacing:.08em;color:var(--muted)}.vote-step b{display:block;font-size:1.08rem}
+.vote-step strong{display:block;font-size:1.5rem;color:#246342;margin:4px 0}.vote-step small{display:block;font-size:.78rem;line-height:1.45;color:var(--muted)}
+.vote-arrow{align-self:center;color:#8b9bab;font-size:1.3rem;font-weight:800}
+.vote-double{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:14px 0}
+.vote-gate{background:#eaf5ef;border:1px solid #cfe5d8;border-radius:13px;padding:16px;text-align:center}
+.vote-gate>span{display:block;font-size:.8rem;color:#246342;font-weight:700}.vote-gate strong{display:block;font-size:1.2rem;color:#246342;margin:4px 0}.vote-gate small{color:var(--muted)}
+.vote-and{font-weight:900;color:#92521f}.vote-warning{background:#fff3df;border-left:4px solid #c88735;border-radius:8px;padding:12px 14px;margin:12px 0;font-weight:600}
+.vote-target{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#f4f7fb;border-radius:12px;padding:12px;margin:10px 0}
+.vote-target strong{font-size:1.65rem;color:#246342}.vote-target small{color:var(--muted)}
+.vote-yes{color:#246342;font-weight:800}.vote-no{color:#a34b36;font-weight:800}
+.vote-effects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.vote-effects div{background:#f5f7fa;border:1px solid var(--line);border-radius:10px;padding:12px}
+.vote-effects b{display:block;color:#315b70;margin-bottom:4px}.vote-effects span{font-size:.91rem}
+.vote-cheatsheet{background:#244c68;color:white;border-radius:14px;padding:18px;margin-top:20px}
+.vote-cheat-title{font-size:1.1rem;font-weight:800;margin-bottom:12px}
+.vote-cheat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.vote-cheat-grid div{background:rgba(255,255,255,.12);border-radius:9px;padding:10px 5px;text-align:center}
+.vote-cheat-grid strong{display:block;font-size:1.2rem}.vote-cheat-grid span{font-size:.76rem;color:#e2edf5}
+.vote-cheatsheet p{margin:13px 0 0;color:#fff}
+@media(max-width:650px){.vote-two,.vote-effects{grid-template-columns:1fr}.vote-flow{flex-direction:column}.vote-arrow{transform:rotate(90deg);align-self:center}.vote-double{grid-template-columns:1fr}.vote-and{text-align:center}.vote-qual{gap:6px}.vote-qual strong{font-size:1.1rem}.vote-cheat-grid{grid-template-columns:repeat(3,1fr)}}
+
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">國中八年級上學期・公民科</div>
+<h1>憲法、人權、權力分立與政府組織</h1>
+<p>段考複習網站｜整合憲法與人權、憲政精神、中央政府、地方自治及公民投票</p>
+</div></header>
+<div class="wrap">
+<nav><strong>📚 複習目錄</strong><div class="navlinks">
+<a href="#s1">第一章｜憲法與法律位階</a><a href="#s2">第二章｜四大基本權利</a>
+<a href="#s3">第三章｜權力分立與憲政精神</a><a href="#s4">第四章｜中央政府一府五院</a>
+<a href="#s5">第五章｜地方政府與自治</a><a href="#s6">第六章｜公民投票</a>
+<a href="#s7">第七章｜段考比較總整理</a><a href="#quiz">自我測驗</a>
+</div></nav>
+<main>
+<div class="toolbar"><input id="search" type="search" placeholder="搜尋關鍵字，例如：訴願、覆議、四分之一…"><button onclick="clearSearch()">清除搜尋</button><button onclick="window.print()">列印／另存 PDF</button></div>
+
+<section id="s1"><h2>第一章｜憲法與法律位階</h2>
+<h3>1-1 人治與法治</h3>
+<table><tr><th>比較</th><th>人治</th><th>法治</th></tr>
+<tr><td>治理依據</td><td>統治者個人意志</td><td>法律</td></tr><tr><td>法律角色</td><td>統治工具</td><td>保障人權</td></tr>
+<tr><td>統治者</td><td>可能不受法律約束</td><td>政府與人民都必須遵守法律</td></tr>
+<tr><td>特點</td><td>缺乏客觀標準</td><td>有明確規範</td></tr><tr><td>目的</td><td>維持統治</td><td>保障人民權利</td></tr></table>
+<div class="callout"><b>核心觀念：</b>人治時期同樣可能存在法律，但法律可能成為統治工具；法治的重點是法律也能約束政府，並以保障人權為目的。</div>
+<h3>1-2 法律位階：由高至低</h3>
+<div class="ladder"><div class="c">憲法｜最高法律位階、國家的根本大法</div><div class="l">法律｜補充憲法抽象條文</div><div class="m">命令｜行政機關訂定的具體執行規範</div></div>
+<table><tr><th>位階</th><th>核心定位與特性</th><th>制定／運作機關與考點</th></tr>
+<tr><td><b>憲法</b></td><td>人權保障、最高性、固定性、原則性。</td><td>立法院提案、人民複決；憲法法庭負責憲法審判。</td></tr>
+<tr><td><b>法律</b></td><td>用以補充抽象的憲法條文。</td><td>立法院制定。名稱常見「法、律、條例、通則」。自治條例由地方議會通過，不屬立法院制定。</td></tr>
+<tr><td><b>命令</b></td><td>行政機關的 SOP，規定執行時間、步驟與處置方式。</td><td>行政機關訂定。</td></tr></table>
+<ul><li>位階越高：效力越強、條文通常越少且越抽象。</li><li>位階越低：效力越弱、規定通常越具體。</li><li>下位階規範不得牴觸上位階規範。</li></ul>
+<h3>1-3 憲法三大特性</h3><div class="grid"><div class="tile"><b>最高性</b>其他法律不得違反憲法。</div><div class="tile"><b>固定性</b>修改程序比一般法律嚴格。</div><div class="tile"><b>原則性</b>規範國家基本制度與人民權利。</div></div>
+</section>
+
+<section id="s2"><h2>第二章｜憲法保障的四大基本權利</h2>
+<div class="grid"><div class="tile"><b>① 平等權</b>合理差別待遇，追求實質平等。</div><div class="tile"><b>② 自由權</b>國家不應任意介入人民生活。</div><div class="tile"><b>③ 受益權</b>人民依法請求國家提供保障或協助。</div><div class="tile"><b>④ 參政權</b>影響政府人事或政策。</div></div>
+<h3>2-1 平等權</h3><p>追求實質平等，不是所有人一律相同；依不同情況給予合理差別待遇，才是真正的平等。</p>
+<p><b>例子：</b>身心障礙者搭乘交通工具享有優惠、弱勢學生獲得教育補助。</p>
+<h3>2-2 自由權</h3><div class="callout"><b>記憶口訣：信、集、人、秘、居、意</b></div>
+<table><tr><th>口訣</th><th>權利內容</th></tr><tr><td>信</td><td>信仰自由</td></tr><tr><td>集</td><td>集會自由</td></tr><tr><td>人</td><td>人身自由</td></tr><tr><td>秘</td><td>秘密通訊自由</td></tr><tr><td>居</td><td>居住遷徙自由</td></tr><tr><td>意</td><td>意見自由</td></tr></table>
+<table><tr><th>集會</th><th>結社</th></tr><tr><td>參加活動，例如參加遊行、集會。</td><td>加入或組織團體，例如成立社團。</td></tr></table>
+<h3>2-3 受益權</h3><p>又稱積極人權，人民可以依法請求國家提供保障或協助。</p>
+<table><tr><th>類別</th><th>具體權利</th></tr><tr><td>經濟</td><td>生存權、工作權、財產權</td></tr><tr><td>行政</td><td>請願權、訴願權</td></tr><tr><td>司法</td><td>訴訟權</td></tr><tr><td>教育</td><td>受教權（兼具權利與義務）</td></tr></table>
+<h4>請願權 vs. 訴願權</h4><table><tr><th>比較</th><th>請願</th><th>訴願</th></tr><tr><td>目的</td><td>請求政府改變政策或改善措施</td><td>請求撤銷違法或不當行政處分</td></tr><tr><td>原因</td><td>希望政府改善問題</td><td>自身權益受到行政處分影響</td></tr><tr><td>對象</td><td>任何人可向相關機關提出</td><td>對行政處分不服者，依法向訴願管轄機關提出</td></tr><tr><td>次數</td><td>不限</td><td>同一行政處分依法循訴願程序救濟</td></tr><tr><td>後續</td><td>等待機關處理</td><td>不服訴願決定，可依法提起行政訴訟</td></tr></table>
+<div class="callout"><b>記憶：</b>請願＝希望政府改變；訴願＝行政處分影響權益，請求救濟。</div>
+<h3>2-4 參政權</h3><p>影響政府的人事或政策。</p><table><tr><th>類型</th><th>意義</th></tr><tr><td>選舉</td><td>選出公職人員</td></tr><tr><td>罷免</td><td>使民選公職人員提前去職</td></tr><tr><td>創制</td><td>人民提出法律或政策的立法原則</td></tr><tr><td>複決</td><td>人民對法律或政策進行表決</td></tr><tr><td>應考試</td><td>透過國家考試取得任職資格</td></tr><tr><td>服公職</td><td>擔任公務人員或公職</td></tr></table>
+<div class="callout"><b>段考陷阱：</b>加入政黨、參加政黨造勢晚會，主要涉及自由權中的結社自由、集會自由，不等於參政權。</div>
+</section>
+
+<section id="s3"><h2>第三章｜權力分立與憲政精神</h2>
+<h3>3-1 權力分立的核心</h3><div class="callout"><b>限制政府的權力（Power），保障人民的權利（Right）。</b><br>避免權力過度集中、防止獨裁與濫權，讓不同機關彼此合作、互相制衡。</div>
+<h3>3-2 三權分立 vs. 五權分立</h3><table><tr><th>比較</th><th>三權分立</th><th>五權分立</th></tr><tr><td>提倡者</td><td>法國孟德斯鳩</td><td>孫中山</td></tr><tr><td>權力</td><td>行政、立法、司法</td><td>行政、立法、司法、考試、監察</td></tr><tr><td>概念</td><td>行政 Do、立法 Check、司法 Judge</td><td>考試權從行政權分出；監察權從立法權分出</td></tr></table>
+<div class="grid"><div class="tile"><b>行政權｜Do</b>執行政策、做事。</div><div class="tile"><b>立法權｜Check</b>制定法律、監督。</div><div class="tile"><b>司法權｜Judge</b>審判、裁判。</div><div class="tile"><b>考試權</b>從行政權分出。</div><div class="tile"><b>監察權</b>從立法權分出。</div></div>
+<h3>3-3 有限政府</h3><p>政府必須有能力做事，但權力不能無限制。比喻：法拉利馬力太強可能失控；腳踏車力量不足；Toyota省油、開得動但不會過度強大。</p>
+<h3>3-4 憲政精神四大支柱</h3><table><tr><th>支柱</th><th>意義</th></tr><tr><td>主權在民</td><td>國家權力來自人民。</td></tr><tr><td>權力分立</td><td>避免權力集中。</td></tr><tr><td>法治政治</td><td>政府與人民都依法行事。</td></tr><tr><td>違憲審查</td><td>審查法規範或國家機關行為是否違反憲法。</td></tr></table>
+<p>違憲審查由司法院憲法法庭進行憲法審判，例如審查法律或國家機關行為是否侵害憲法保障的人權。</p>
+</section>
+
+<section id="s4"><h2>第四章｜中央政府：一府五院</h2>
+<p>我國中央政府主要架構為一府五院：總統府、行政院、立法院、司法院、考試院、監察院。</p>
+<div class="grid"><div class="tile"><b>總統府</b>國家元首、三軍統帥。</div><div class="tile"><b>行政院</b>Do：做事、執行。</div><div class="tile"><b>立法院</b>Check：制定法律、監督。</div><div class="tile"><b>司法院</b>Judge：審判、憲法審查。</div><div class="tile"><b>考試院</b>公務員考試與人事制度。</div><div class="tile"><b>監察院</b>糾正、糾舉、彈劾、審計。</div></div>
+<h3>4-1 六個機關職權</h3>
+<table><tr><th>機關</th><th>白話定位</th><th>核心職權與考點</th></tr>
+<tr><td><b>總統府</b></td><td>國家元首、三軍統帥</td><td>國防與外交相關職權；公布法律、發布命令與緊急命令；任命行政院長；提名司法院、考試院、監察院相關人事，依法送立法院同意。</td></tr>
+<tr><td><b>行政院</b></td><td>Do：做事、執行、興建</td><td>負責國家行政事務；對立法院負責、接受質詢、提出施政方針與報告；提出預算案；依法提出覆議。</td></tr>
+<tr><td><b>立法院</b></td><td>Check：監督</td><td>制定法律、審查預算、監督行政院。立委選舉採單一選區兩票制：一票投候選人、一票投政黨。</td></tr>
+<tr><td><b>司法院</b></td><td>Judge：裁判</td><td>獨立審判、憲法審查、公務員懲戒。憲法法庭由大法官組成，審理憲法案件及正副總統彈劾案件。</td></tr>
+<tr><td><b>考試院</b></td><td>公務員人事</td><td>從行政權分出；負責考試、任用、銓敘、保障、退休等公務人員制度。</td></tr>
+<tr><td><b>監察院</b></td><td>糾察隊</td><td>從立法權分出；負責糾正、糾舉、彈劾及審計。</td></tr></table>
+<h3>4-2 預算 vs. 決算</h3><div class="flow"><span><b>立法院</b><br>預算：支出前審查</span><span class="arrow">→ 政府執行支出 →</span><span><b>監察院</b><br>決算：支出後審核</span></div>
+<h3>4-3 重要制衡流程：不信任案與解散立法院</h3>
+<ol><li>立法院對行政院提出不信任案：全體立委三分之一以上提案。</li><li>全體立委二分之一以上贊成，通過不信任案。</li><li>行政院長依法提出辭職。</li><li>行政院長得呈請總統解散立法院；不是自動解散。</li><li>立法院解散後，依法重新選舉立法委員。</li></ol>
+<div class="callout"><b>數字口訣：</b>1/3 提案、1/2 通過。</div>
+<h3>4-4 正副總統彈劾 vs. 罷免</h3><table><tr><th>比較</th><th>彈劾</th><th>罷免</th></tr><tr><td>原因</td><td>涉及違法等法律責任問題</td><td>政治責任、不適任等</td></tr><tr><td>提出／決定</td><td>立法院提出，送憲法法庭審理</td><td>依法由立法院提出，交由人民投票決定</td></tr><tr><td>本質</td><td>法律責任</td><td>政治責任</td></tr></table>
+<h3>4-5 監察院三種監察權</h3><table><tr><th>名稱</th><th>對象</th><th>意義</th></tr><tr><td>糾正</td><td>機關</td><td>機關施政有缺失。</td></tr><tr><td>糾舉</td><td>公務員</td><td>針對公務員違法失職情形，依法提出糾舉。</td></tr><tr><td>彈劾</td><td>公務員</td><td>針對公務員違法失職情形，依法提出彈劾。</td></tr></table>
+<div class="grid"><div class="tile"><b>一般公務員彈劾</b><div class="flow"><span>監察院</span><span class="arrow">→</span><span>懲戒法院</span></div></div><div class="tile"><b>正副總統彈劾</b><div class="flow"><span>立法院</span><span class="arrow">→</span><span>憲法法庭</span></div></div></div>
+</section>
+
+<section id="s5"><h2>第五章｜地方政府行政層級與地方自治</h2>
+<h3>5-1 地方行政層級</h3><table><tr><th>行政層級</th><th>包含單位</th><th>是否為地方自治團體</th><th>行政機關</th><th>立法機關</th></tr>
+<tr><td>第一級</td><td>直轄市（六都）</td><td>是</td><td>市政府</td><td>市議會</td></tr>
+<tr><td>第二級</td><td>省（與直轄市同級）</td><td>否（虛級化）</td><td>無</td><td>無</td></tr>
+<tr><td>第二級</td><td>縣、市（省轄市）</td><td>是</td><td>縣／市政府</td><td>縣／市議會</td></tr>
+<tr><td>第三級</td><td>鄉、鎮、縣轄市</td><td>是</td><td>鄉／鎮／市公所</td><td>民代表會</td></tr>
+<tr><td>第三級</td><td>一般區（直轄市／市轄下）</td><td>否</td><td>區公所</td><td>無</td></tr>
+<tr><td>特殊例外</td><td>直轄市山地原住民區</td><td>是</td><td>區公所</td><td>區民代表會</td></tr></table>
+<h3>5-2 六都</h3><p>臺北市、新北市、桃園市、臺中市、臺南市、高雄市。</p>
+<h3>5-3 地方自治團體 vs. 一般行政區</h3><table><tr><th>比較</th><th>地方自治團體</th><th>一般行政區</th></tr><tr><td>自治權</td><td>有</td><td>沒有獨立地方自治權</td></tr><tr><td>民意機關</td><td>有</td><td>沒有</td></tr><tr><td>行政機關</td><td>地方政府或公所</td><td>區公所</td></tr><tr><td>例子</td><td>直轄市、縣、鄉鎮</td><td>直轄市的一般區</td></tr></table>
+<div class="callout">一般區區長由市長派任，沒有區民代表會；直轄市山地原住民區是特殊例外，具有地方自治團體地位。</div>
+<h3>5-4 地方行政與立法機關</h3><table><tr><th>層級</th><th>行政機關</th><th>立法機關</th></tr><tr><td>直轄市</td><td>市政府</td><td>市議會</td></tr><tr><td>縣、市</td><td>縣／市政府</td><td>縣／市議會</td></tr><tr><td>鄉、鎮、縣轄市</td><td>鄉／鎮／市公所</td><td>民代表會</td></tr><tr><td>一般區</td><td>區公所</td><td>無</td></tr><tr><td>山地原住民區</td><td>區公所</td><td>區民代表會</td></tr></table>
+<p><b>記憶：</b>政府、公所＝行政機關；議會、代表會＝地方民意機關。</p>
+</section>
+
+<section id="s6" class="vote-section"><h2>第六章｜公民投票（公投）</h2>
+<div class="vote-intro"><div class="vote-big">🗳️ 公投是什麼？</div><p>人民直接針對<strong>法律或公共政策</strong>表達意見、進行表決。</p><span class="tag">直接民權</span><span class="tag">參政權</span><span class="tag">主權在民</span></div>
+
+<h3>6-1 公投分哪兩種？</h3>
+<div class="vote-two">
+  <div class="vote-card"><span class="vote-icon">🇹🇼</span><b>全國性公投</b><p>影響全國的法律、重大政策等法定事項</p><small>主管機關：中央選舉委員會</small></div>
+  <div class="vote-card"><span class="vote-icon">🏘️</span><b>地方性公投</b><p>地方自治範圍內的法定事項</p><small>主管機關：地方選舉委員會</small></div>
+</div>
+
+<h3>6-2 公投可以決定哪些事？</h3>
+<div class="vote-two">
+  <div class="vote-card"><span class="vote-label">創制｜提出新方向</span><b>① 法律立法原則創制</b><p>人民提出法律應朝什麼方向制定。</p><b>② 重大政策創制</b><p>人民提出新的重大政策方向。</p></div>
+  <div class="vote-card"><span class="vote-label vote-label-orange">複決｜對既有事項表決</span><b>③ 法律複決</b><p>人民對既有法律表示同意或不同意。</p><b>④ 重大政策複決</b><p>人民對重大政策表示同意或不同意。</p></div>
+</div>
+<div class="vote-memory"><b>一秒記住：</b>創制＝提出新方向；複決＝對既有法律或政策投票。</div>
+<div class="vote-note">法律立法原則創制通過後，不是法律立刻完成，仍須由行政院研擬法律案，再送立法院審議。</div>
+
+<h3>6-3 誰可以投公投票？</h3>
+<div class="vote-qual">
+  <div><strong>18歲</strong><span>年滿18歲</span></div>
+  <div><strong>未受監護</strong><span>未受監護宣告</span></div>
+  <div><strong>6個月</strong><span>符合連續居住等法定資格</span></div>
+</div>
+<p class="note">全國性公投須符合連續居住6個月等法定條件；地方性公投另須符合相關戶籍及居住資格。</p>
+
+<h3>6-4 全國性公投怎麼發起？</h3>
+<div class="vote-flow">
+  <div class="vote-step"><span>STEP 1</span><b>提案</b><strong>0.01%</strong><small>最近一次總統、副總統選舉選舉人總數的萬分之一以上</small></div>
+  <div class="vote-arrow">→</div>
+  <div class="vote-step"><span>STEP 2</span><b>連署</b><strong>1.5%</strong><small>最近一次總統、副總統選舉選舉人總數的百分之一點五以上</small></div>
+  <div class="vote-arrow">→</div>
+  <div class="vote-step"><span>STEP 3</span><b>投票</b><strong>同意／不同意</strong><small>交由符合資格的公民投票</small></div>
+</div>
+<div class="vote-note">全國性公投另有行政院、立法院及總統交付等法定提出方式。地方性公投依地方自治相關規定辦理。</div>
+
+<h3>6-5 公投要怎樣才算通過？</h3>
+<div class="vote-double">
+  <div class="vote-gate"><span>門檻 1</span><strong>同意票 ＞ 不同意票</strong><small>同意票必須比不同意票多</small></div>
+  <div class="vote-and">而且</div>
+  <div class="vote-gate"><span>門檻 2</span><strong>同意票 ≥ 1/4</strong><small>達全體投票權人總數的四分之一（25%）</small></div>
+</div>
+<div class="vote-warning">⚠️ 注意：1/4 的分母是「全體投票權人」，不是「實際出門投票的人」。兩個條件必須同時達成！</div>
+
+<h4>用數字看懂：假設全體投票權人有 1,000 萬人</h4>
+<div class="vote-target"><span>同意票至少要有</span><strong>250 萬票</strong><small>而且還要多於不同意票</small></div>
+<table><tr><th>投票結果</th><th>是否通過？</th><th>原因</th></tr>
+<tr><td>同意 300萬／不同意 200萬</td><td><span class="vote-yes">✓ 通過</span></td><td>兩個門檻都達成</td></tr>
+<tr><td>同意 200萬／不同意 100萬</td><td><span class="vote-no">✗ 不通過</span></td><td>同意票未達250萬</td></tr>
+<tr><td>同意 250萬／不同意 250萬</td><td><span class="vote-no">✗ 不通過</span></td><td>同意票沒有多於不同意票</td></tr>
+<tr><td>同意 240萬／不同意 100萬</td><td><span class="vote-no">✗ 不通過</span></td><td>同意票未達250萬</td></tr></table>
+
+<h3>6-6 公投通過後，會發生什麼事？</h3>
+<div class="vote-effects">
+  <div><b>法律複決通過</b><span>原法律公告後第三日起失效。</span></div>
+  <div><b>地方自治條例複決通過</b><span>原自治條例依規定公告後第三日起失效。</span></div>
+  <div><b>法律立法原則創制通過</b><span>行政院研擬法律提案，送立法院審議。</span></div>
+  <div><b>地方自治條例立法原則創制通過</b><span>地方政府研擬自治條例提案，送地方議會審議。</span></div>
+  <div><b>重大政策創制／複決通過</b><span>由權責機關依法律規定採取必要措施。</span></div>
+</div>
+
+<h3>6-7 公投 vs. 選舉</h3>
+<table><tr><th>比較</th><th>選舉</th><th>公投</th></tr>
+<tr><td>要決定什麼？</td><td>選出公職人員</td><td>決定法律或政策事項</td></tr>
+<tr><td>投票對象</td><td>候選人或政黨</td><td>公投議題</td></tr>
+<tr><td>怎麼投？</td><td>選誰</td><td>同意或不同意</td></tr>
+<tr><td>民主方式</td><td>代議政治</td><td>直接民權</td></tr>
+<tr><td>權利類別</td><td>參政權</td><td>參政權</td></tr></table>
+
+<div class="vote-cheatsheet"><div class="vote-cheat-title">📌 考前 10 秒速記卡</div>
+<div class="vote-cheat-grid"><div><strong>18歲</strong><span>投票年齡</span></div><div><strong>6個月</strong><span>居住資格</span></div><div><strong>0.01%</strong><span>提案門檻</span></div><div><strong>1.5%</strong><span>連署門檻</span></div><div><strong>1/4</strong><span>同意票最低比例</span></div></div>
+<p><b>通過口訣：</b>同意票要「比不同意多」，還要「達全體投票權人四分之一」！</p>
+</div>
+</section>
+
+<section id="s7"><h2>第七章｜段考容易混淆觀念總整理</h2>
+<table><tr><th>容易混淆</th><th>正確區分</th></tr>
+<tr><td>人治 vs. 法治</td><td>個人意志 vs. 法律</td></tr><tr><td>憲法 vs. 法律</td><td>根本大法 vs. 具體規範</td></tr><tr><td>法律 vs. 命令</td><td>立法院制定 vs. 行政機關訂定</td></tr>
+<tr><td>集會 vs. 結社</td><td>參加活動 vs. 組織團體</td></tr><tr><td>請願 vs. 訴願</td><td>希望政府改善政策 vs. 對行政處分請求救濟</td></tr><tr><td>受益權 vs. 參政權</td><td>請求國家保障 vs. 影響政府人事與政策</td></tr>
+<tr><td>行政權 vs. 立法權</td><td>執行法律 vs. 制定法律</td></tr><tr><td>考試權 vs. 監察權</td><td>從行政權分出 vs. 從立法權分出</td></tr>
+<tr><td>糾正 vs. 糾舉</td><td>機關 vs. 公務員</td></tr><tr><td>糾舉 vs. 彈劾</td><td>均針對公務員，但法定程序與效果不同</td></tr><tr><td>預算 vs. 決算</td><td>支出前審查 vs. 支出後審核</td></tr>
+<tr><td>彈劾 vs. 罷免</td><td>法律責任 vs. 政治責任</td></tr><tr><td>地方政府 vs. 地方議會</td><td>行政執行 vs. 地方民意與立法監督</td></tr><tr><td>一般區 vs. 山地原住民區</td><td>一般區無地方自治團體地位；山地原住民區具地方自治團體地位</td></tr>
+<tr><td>創制 vs. 複決</td><td>提出新立法原則或政策方向 vs. 對法律或政策表決</td></tr><tr><td>公投 vs. 選舉</td><td>決定議題 vs. 選出公職人員</td></tr></table>
+</section>
+
+<section id="quiz"><h2>自我測驗｜一次一題</h2>
+<p>先自己作答，再按「檢查答案」。答錯時請回到相應章節複習。</p>
+<div class="quiz" data-answer="b" data-explain="同意票雖然多於不同意票，但240萬未達1,000萬的四分之一（250萬），所以不通過。">
+<b>第 1 題｜公投通過門檻</b><p>某次全國性公投有1,000萬名投票權人，同意票240萬、不同意票100萬，結果如何？</p>
+<label><input type="radio" name="q1" value="a"> A. 通過，因為同意票較多</label>
+<label><input type="radio" name="q1" value="b"> B. 不通過，因為同意票未達投票權人總數四分之一</label>
+<label><input type="radio" name="q1" value="c"> C. 通過，因為投票率超過四分之一</label>
+<label><input type="radio" name="q1" value="d"> D. 不通過，因為不同意票太少</label>
+<button onclick="checkQuiz(this)">檢查答案</button><div class="result" aria-live="polite"></div>
+</div>
+<div class="quiz" data-answer="c" data-explain="考試權從行政權分出，監察權從立法權分出。">
+<b>第 2 題｜五權分立</b><p>下列哪一項配對正確？</p>
+<label><input type="radio" name="q2" value="a"> A. 考試權從立法權分出</label>
+<label><input type="radio" name="q2" value="b"> B. 監察權從行政權分出</label>
+<label><input type="radio" name="q2" value="c"> C. 考試權從行政權分出，監察權從立法權分出</label>
+<label><input type="radio" name="q2" value="d"> D. 司法權從監察權分出</label>
+<button onclick="checkQuiz(this)">檢查答案</button><div class="result" aria-live="polite"></div>
+</div>
+<div class="quiz" data-answer="a" data-explain="糾正的對象是機關；糾舉、彈劾的對象是公務員。">
+<b>第 3 題｜監察權</b><p>監察院的「糾正」主要針對誰？</p>
+<label><input type="radio" name="q3" value="a"> A. 機關</label>
+<label><input type="radio" name="q3" value="b"> B. 一般人民</label>
+<label><input type="radio" name="q3" value="c"> C. 政黨</label>
+<label><input type="radio" name="q3" value="d"> D. 所有候選人</label>
+<button onclick="checkQuiz(this)">檢查答案</button><div class="result" aria-live="polite"></div>
+</div>
+<div class="quiz" data-answer="d" data-explain="訴願是人民對行政處分不服時，依法提出的行政救濟程序。">
+<b>第 4 題｜請願與訴願</b><p>人民認為政府對自己作出的罰鍰處分違法，通常應循哪一種救濟？</p>
+<label><input type="radio" name="q4" value="a"> A. 創制</label>
+<label><input type="radio" name="q4" value="b"> B. 請願</label>
+<label><input type="radio" name="q4" value="c"> C. 複決</label>
+<label><input type="radio" name="q4" value="d"> D. 訴願</label>
+<button onclick="checkQuiz(this)">檢查答案</button><div class="result" aria-live="polite"></div>
+</div>
+</section>
+<footer>國中八年級公民段考複習｜可使用瀏覽器搜尋、列印或另存 PDF。<br>本頁為學習整理，實際法規細節與考試範圍請以老師指定教材及最新法規為準。</footer>
+</main></div>
+<script>
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();document.querySelectorAll('main section').forEach(sec=>{sec.style.display=(!q||sec.innerText.toLowerCase().includes(q))?'':'none';});});
+function clearSearch(){search.value='';search.dispatchEvent(new Event('input'));}
+function checkQuiz(btn){const box=btn.closest('.quiz');const chosen=box.querySelector('input[type=radio]:checked');const result=box.querySelector('.result');if(!chosen){result.textContent='請先選擇一個答案。';result.style.color='#92521f';return;}if(chosen.value===box.dataset.answer){result.textContent='答對了！'+box.dataset.explain;result.style.color='#246342';}else{result.textContent='再想一想！提示：回到相關章節找出關鍵概念，再試一次。';result.style.color='#a34b36';}}
+</script>
+</body></html>
